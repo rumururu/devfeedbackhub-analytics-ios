@@ -1,0 +1,33 @@
+{
+  "": {
+    "swift-dependencies": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/primary.swiftdeps"
+  },
+  "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/Sources/DFHAnalytics/DFHAnalytics.swift": {
+    "dependencies": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/DFHAnalytics.d",
+    "object": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/DFHAnalytics.swift.o",
+    "swiftmodule": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/DFHAnalytics~partial.swiftmodule",
+    "swift-dependencies": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/DFHAnalytics.swiftdeps",
+    "diagnostics": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/DFHAnalytics.dia"
+  },
+  "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/Sources/DFHAnalytics/Internal/ApiClient.swift": {
+    "dependencies": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/ApiClient.d",
+    "object": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/ApiClient.swift.o",
+    "swiftmodule": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/ApiClient~partial.swiftmodule",
+    "swift-dependencies": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/ApiClient.swiftdeps",
+    "diagnostics": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/ApiClient.dia"
+  },
+  "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/Sources/DFHAnalytics/Internal/Models/TrackEvent.swift": {
+    "dependencies": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/TrackEvent.d",
+    "object": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/TrackEvent.swift.o",
+    "swiftmodule": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/TrackEvent~partial.swiftmodule",
+    "swift-dependencies": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/TrackEvent.swiftdeps",
+    "diagnostics": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/TrackEvent.dia"
+  },
+  "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/Sources/DFHAnalytics/Internal/Models/TrackResponse.swift": {
+    "dependencies": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/TrackResponse.d",
+    "object": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/TrackResponse.swift.o",
+    "swiftmodule": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/TrackResponse~partial.swiftmodule",
+    "swift-dependencies": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/TrackResponse.swiftdeps",
+    "diagnostics": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/TrackResponse.dia"
+  }
+}

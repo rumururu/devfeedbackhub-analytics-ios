@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalyticsPackageTests.build/primary.swiftdeps"
+  },
+  "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalyticsPackageTests.derived/runner.swift": {
+    "dependencies": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalyticsPackageTests.build/runner.d",
+    "object": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalyticsPackageTests.build/runner.swift.o",
+    "swiftmodule": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalyticsPackageTests.build/runner~partial.swiftmodule",
+    "swift-dependencies": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalyticsPackageTests.build/runner.swiftdeps",
+    "diagnostics": "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalyticsPackageTests.build/runner.dia"
+  }
+}
