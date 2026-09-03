@@ -1,3 +1,0 @@
-module DFHAnalytics {
-    header "/Volumes/home/mankil_ex/AndroidStudioProjects/devfeedbackhub-sdks/ios/DFHAnalytics/.build/arm64-apple-macosx/debug/DFHAnalytics.build/include/DFHAnalytics-Swift.h"
-}

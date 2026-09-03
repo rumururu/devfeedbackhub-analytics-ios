@@ -38,8 +38,17 @@ public final class DFHAnalytics {
     private let queueLock = NSLock()
     private var flushTimer: Timer?
 
+    private var consecutiveFailures = 0
+    private var retryNotBefore: Date?
+
     private static let flushInterval: TimeInterval = 5.0
     private static let maxBatchSize = 20
+
+    /// Upper bound for the retry queue. Without it, an endpoint that keeps
+    /// failing would grow the queue on every flush.
+    private static let maxQueueSize = 200
+
+    private static let deviceIdDefaultsKey = "dfh_analytics_device_id"
 
     // MARK: - Initialization
 
@@ -63,25 +72,41 @@ public final class DFHAnalytics {
     ///
     /// - Parameters:
     ///   - requestId: Your DevFeedbackHub request ID (from the dashboard).
-    ///   - deviceId: Optional device identifier. Uses `identifierForVendor` if not provided.
+    ///   - deviceId: Optional device identifier override. Left nil, the SDK
+    ///     resolves `identifierForVendor` and persists a UUID fallback.
     ///   - onGoalCompleted: Called when a one-time reward goal is completed.
     ///   - onRecurringProgress: Called when recurring goal daily progress is made.
-    ///   - debug: Enable debug logging (default: true).
+    ///   - debug: Enable debug logging. Defaults to the build configuration, so
+    ///     release builds stay quiet.
+    ///
+    /// - Important: DevFeedbackHub identifies testers by Android device id, so
+    ///   events sent from iOS are recorded but never attributed to a tester and
+    ///   **cannot earn credits**. See the README.
     public static func initialize(
         requestId: String,
         deviceId: String? = nil,
         onGoalCompleted: GoalCompletedHandler? = nil,
         onRecurringProgress: RecurringProgressHandler? = nil,
-        debug: Bool = true
+        debug: Bool? = nil
     ) {
-        let resolvedDeviceId = deviceId ?? generateDeviceId()
+        let resolvedDeviceId = deviceId ?? resolveDeviceId()
+        let resolvedDebug: Bool
+        if let debug = debug {
+            resolvedDebug = debug
+        } else {
+            #if DEBUG
+            resolvedDebug = true
+            #else
+            resolvedDebug = false
+            #endif
+        }
         let sessionId = UUID().uuidString.prefix(16).lowercased()
 
         let instance = DFHAnalytics(
             requestId: requestId,
             deviceId: resolvedDeviceId,
             sessionId: String(sessionId),
-            debug: debug,
+            debug: resolvedDebug,
             onGoalCompleted: onGoalCompleted,
             onRecurringProgress: onRecurringProgress
         )
@@ -112,7 +137,7 @@ public final class DFHAnalytics {
         )
 
         instance.queueLock.lock()
-        instance.eventQueue.append(event)
+        instance.enqueueLocked([event], front: false)
         let shouldFlush = instance.eventQueue.count >= DFHAnalytics.maxBatchSize
         instance.queueLock.unlock()
 
@@ -150,7 +175,36 @@ public final class DFHAnalytics {
         }
     }
 
+    /// Append events, dropping the oldest past `maxQueueSize`.
+    /// Caller must hold `queueLock`.
+    private func enqueueLocked(_ events: [TrackEvent], front: Bool) {
+        if front {
+            eventQueue.insert(contentsOf: events, at: 0)
+        } else {
+            eventQueue.append(contentsOf: events)
+        }
+
+        if eventQueue.count > Self.maxQueueSize {
+            let overflow = eventQueue.count - Self.maxQueueSize
+            eventQueue.removeFirst(overflow)
+            log("Queue overflow: dropped \(overflow) oldest event(s)")
+        }
+    }
+
+    private func noteTransientFailure(_ events: [TrackEvent]) {
+        queueLock.lock()
+        enqueueLocked(events, front: true)
+        queueLock.unlock()
+
+        consecutiveFailures += 1
+        let delay = RetryPolicy.backoff(consecutiveFailures: consecutiveFailures)
+        retryNotBefore = Date().addingTimeInterval(delay)
+        log("Transient failure #\(consecutiveFailures); retrying in \(Int(delay))s")
+    }
+
     private func flush() {
+        if let notBefore = retryNotBefore, Date() < notBefore { return }
+
         queueLock.lock()
         guard !eventQueue.isEmpty else {
             queueLock.unlock()
@@ -160,11 +214,16 @@ public final class DFHAnalytics {
         eventQueue.removeAll()
         queueLock.unlock()
 
-        apiClient.sendEvents(requestId: requestId, deviceId: deviceId, events: events) { [weak self] result in
-            switch result {
+        apiClient.sendEvents(requestId: requestId, deviceId: deviceId, events: events) { [weak self] outcome in
+            switch outcome {
             case .success(let response):
+                self?.consecutiveFailures = 0
+                self?.retryNotBefore = nil
                 self?.log("Events sent: \(response.eventsAccepted)")
                 self?.log("  tester_matched: \(response.testerMatched)")
+                if !response.testerMatched {
+                    self?.log("  NOTE: device not matched to a consenting tester; no rewards will be granted")
+                }
 
                 if response.goalCompleted, let goalName = response.goalName {
                     self?.log("  goal_completed: true (\(goalName))")
@@ -184,23 +243,42 @@ public final class DFHAnalytics {
                     }
                 }
 
-            case .failure(let error):
+            case .httpError(let statusCode, let body):
+                self?.log("ERROR: HTTP \(statusCode) - \(body)")
+                if RetryPolicy.isPermanentFailure(statusCode: statusCode) {
+                    // Retrying cannot help; dropping keeps the queue bounded.
+                    self?.log("  Permanent failure; dropped \(events.count) event(s)")
+                } else {
+                    self?.noteTransientFailure(events)
+                }
+
+            case .transportError(let error):
                 self?.log("ERROR: \(error.localizedDescription)")
-                // Re-queue on failure
-                self?.queueLock.lock()
-                self?.eventQueue.insert(contentsOf: events, at: 0)
-                self?.queueLock.unlock()
+                self?.noteTransientFailure(events)
             }
         }
     }
 
-    private static func generateDeviceId() -> String {
+    /// Resolve a device id that stays stable across launches.
+    ///
+    /// `identifierForVendor` is preferred; when it is unavailable a UUID is
+    /// generated once and stored in `UserDefaults`. Generating a fresh id per
+    /// launch would make every launch look like a new device.
+    private static func resolveDeviceId() -> String {
         #if canImport(UIKit) && !os(watchOS)
         if let id = UIDevice.current.identifierForVendor?.uuidString {
             return id
         }
         #endif
-        return UUID().uuidString
+
+        let defaults = UserDefaults.standard
+        if let stored = defaults.string(forKey: deviceIdDefaultsKey), !stored.isEmpty {
+            return stored
+        }
+
+        let generated = UUID().uuidString
+        defaults.set(generated, forKey: deviceIdDefaultsKey)
+        return generated
     }
 
     private func log(_ message: String) {

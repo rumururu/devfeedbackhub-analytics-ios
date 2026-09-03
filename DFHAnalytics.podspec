@@ -1,9 +1,10 @@
 Pod::Spec.new do |s|
   s.name             = 'DFHAnalytics'
-  s.version          = '1.0.0'
+  s.version          = '1.1.0'
   s.summary          = 'Lightweight analytics SDK for DevFeedbackHub'
   s.description      = <<-DESC
-    Track tester behavior and goal completion in your iOS app.
+    Track tester behavior in your iOS app. Note: DevFeedbackHub grants credits
+    only for Android testers, so iOS events are recorded but not rewarded.
     Supports one-time and recurring daily goal tracking with credit rewards.
   DESC
   s.homepage         = 'https://github.com/rumururu/devfeedbackhub-analytics-ios'
